@@ -37,10 +37,10 @@ import kotlin.time.Instant
 object MaMowOverlay : SkyOceanOverlay() {
 
     private var isEnabled = false
-
+    
     val mouseRange = -50..50
 
-    private val sunny by RemoteStrings.resolve().componentRegex("(?<prefix>\\[NPC] Sunny: ).*")
+private val catNpc by RemoteStrings.resolve().componentRegex("(?<prefix>\\[NPC] (?:Sunny|Spot): ).*")
 
     override val name: Component = Text.of("MaMow")
     override val position: Position = OverlayPositions.mamow
@@ -143,8 +143,8 @@ object MaMowOverlay : SkyOceanOverlay() {
     @Subscription
     private fun onChat(event: ChatReceivedEvent.Post) {
         if ((0..10).random() != 0) return
-        sunny.match(event.component, "prefix") { (prefix) ->
-            event.component = Text.join(prefix, "run /mamow")
+        catNpc.match(event.component, "prefix") { (prefix) ->
+        event.component = Text.join(prefix, "run /mamow")
         }
     }
 }
